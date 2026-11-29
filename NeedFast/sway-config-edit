@@ -1,0 +1,29 @@
+bindsym Mod4+shift+e exec swaynag \
+	-t warning \
+	-m 'What do you want to do?' \
+	-b 'Poweroff' 'systemctl poweroff' \
+	-b 'Reboot' 'systemctl reboot'
+
+# Touchpad settings
+input "1739:52759:SYNA32AA:00_06CB:CE17_Touchpad" {
+    # Enable tap-to-click
+    tap enabled
+
+    # Set natural scrolling
+    natural_scroll enabled
+
+    # Enable two-finger scrolling
+    scroll_method two_finger
+    drag_lock disable
+    dwt enabled
+#       middle_emulation enabled
+}
+
+input "1:1:AT_Translated_Set_2_keyboard" {
+    xkb_layout us,th
+    xkb_options grp:alt_shift_toggle
+}
+
+
+include /etc/sway/config.d/*
+exec "nwg-hello; swaymsg exit"
